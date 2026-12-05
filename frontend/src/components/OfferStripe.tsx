@@ -1,17 +1,23 @@
 "use client";
 
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toggleLoginDialog } from "@/store/slice/userSlice";
-
+import type { RootState } from "@/store/store";
+const isLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn);
 const OFFER =
   "🎁 NEW USER OFFER — GET 20% OFF ON YOUR FIRST ORDER — SIGN UP NOW. Use FIRST20 Coupon ✨";
 
 export default function OfferStripe() {
   const dispatch = useDispatch();
+  const isLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn);
 
   const handleOfferClick = () => {
     dispatch(toggleLoginDialog());
   };
+
+  if (isLoggedIn) {
+    return null;
+  }
 
   return (
     <div
