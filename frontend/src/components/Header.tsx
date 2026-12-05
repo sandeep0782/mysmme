@@ -54,6 +54,8 @@ export default function Header() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [logoutMutation] = useLogoutMutation();
+  const [mounted, setMounted] = useState(false);
+
   const cartItemCount = useSelector(
     (state: RootState) => state.cart.items.length,
   );
@@ -64,6 +66,10 @@ export default function Header() {
     if (!query) return;
     router.push(`/sarees?search=${encodeURIComponent(searchTerm)}`);
   };
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleLogout = async () => {
     try {
@@ -218,10 +224,13 @@ export default function Header() {
   return (
     <header className="border-b bg-white sticky top-0 z-50">
       {/* Desktop Header */}
-      <div className="w-[95%] mx-auto hidden lg:flex items-center justify-between p-4">
+      {/* <div className="w-[95%] mx-auto hidden lg:flex items-center justify-between p-4"> */}
+      <div className="mx-auto hidden w-full max-w-[1600px] items-center justify-between px-4 py-4 sm:px-6 lg:flex lg:px-8">
+        {" "}
         <Link href="/" className="flex items-center">
           <Image
             src="/images/logo.webp"
+            title="MYSMME | Online Saree Shopping"
             alt="Logo"
             width={96}
             height={78}
@@ -263,11 +272,11 @@ export default function Header() {
                 className="rounded-xs cursor-pointer "
               >
                 <Avatar className="h-6 w-6 rounded-full" aria-hidden="true">
-                  {user?.profilePicture ? (
-                    <AvatarImage src={user?.profilePicture} alt="User" />
+                  {mounted && user?.profilePicture ? (
+                    <AvatarImage src={user.profilePicture} alt="User" />
                   ) : (
                     <AvatarFallback>
-                      {userPlaceholder ? (
+                      {mounted && userPlaceholder ? (
                         userPlaceholder
                       ) : (
                         <User className="h-4 w-4" />
@@ -332,6 +341,7 @@ export default function Header() {
             <div className="border-b p-4">
               <Image
                 src="/images/logo.webp"
+                title="MYSMME | Online Saree Shopping"
                 alt="Logo"
                 width={96}
                 height={78}
@@ -345,6 +355,7 @@ export default function Header() {
         <Link href="/" className="flex items-center">
           <Image
             src="/images/logo.webp"
+            title="MYSMME | Online Saree Shopping"
             alt="Logo"
             width={96}
             height={78}

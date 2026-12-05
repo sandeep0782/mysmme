@@ -9,7 +9,8 @@ import type { ReactNode } from "react";
 export default function Footer() {
   return (
     <footer className="border-t border-gray-200 bg-[#0b0b0b] text-gray-400">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* <div className="mx-auto w-[95%] px-4 sm:px-6 lg:px-8"> */}
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         {/* ============================================================
             TOP CTA
         ============================================================ */}
@@ -116,7 +117,15 @@ export default function Footer() {
 
           <div className="sm:col-span-2 lg:col-span-4">
             <Link href="/" className="group inline-flex items-center gap-3">
-              <div
+              <Image
+                src="/logo/mysmme_white_logo.png"
+                alt="MYSMME Logo"
+                width={48}
+                height={48}
+                className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                priority
+              />
+              {/* <div
                 className="
                   flex
                   h-11
@@ -135,7 +144,7 @@ export default function Footer() {
                 "
               >
                 M
-              </div>
+              </div> */}
 
               <div>
                 <p className="text-lg font-bold tracking-tight text-white">
@@ -263,6 +272,7 @@ export default function Footer() {
             links={[
               ["Contact Us", "/contact"],
               ["FAQ", "/faq"],
+              ["Become a Partner", "/partners"],
             ]}
           />
 
@@ -277,7 +287,6 @@ export default function Footer() {
               ["Saree Styling Journal", "/blogs"],
               ["Featured Brands", "/brands"],
               ["Careers", "/careers"],
-              ["Become a Partner", "/partners"],
             ]}
           />
         </div>
