@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LayoutWrapper from "./LayoutWrapper";
 import { GoogleTagManager } from "@next/third-parties/google";
+import AutoLoginPopup from "@/components/AutoLoginPopup";
 const figtree = Figtree({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
@@ -127,6 +128,7 @@ export default function RootLayout({
         className={`${figtree.className} min-h-screen bg-white text-gray-900 antialiased`}
       >
         <LayoutWrapper>
+          <AutoLoginPopup />
           <Header />
           {children}
           <Footer />

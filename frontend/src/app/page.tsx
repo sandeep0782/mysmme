@@ -114,6 +114,7 @@ export default function Home() {
 
   return (
     <>
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -187,22 +188,32 @@ export default function Home() {
             {/* Popular searches */}
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               {[
-                "Silk Sarees",
-                "Cotton Sarees",
-                "Georgette Sarees",
-                "Organza Sarees",
-                "Wedding Sarees",
-                "Designer Sarees",
-                "Daily Wear Sarees",
-                "Sarees Under ₹999",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:-translate-y-0.5 hover:border-rose-200 hover:text-rose-700 hover:shadow-md"
-                >
-                  {item}
-                </span>
-              ))}
+                ["Silk Sarees", "/category"],
+                ["Cotton Sarees", "/category/cotton"],
+                ["Georgette Sarees", "/category/georgette"],
+                ["Organza Sarees", "/category/organza"],
+                ["Wedding Sarees", "/category/bridal"],
+                ["Designer Sarees", "/category/designer"],
+                ["Daily Wear Sarees", "/category/daily-wear"],
+                ["Sarees Under ₹999", null],
+              ].map(([item, href]) =>
+                href ? (
+                  <Link
+                    key={item}
+                    href={href}
+                    className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:-translate-y-0.5 hover:border-rose-200 hover:text-rose-700 hover:shadow-md"
+                  >
+                    {item}
+                  </Link>
+                ) : (
+                  <span
+                    key={item}
+                    className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:-translate-y-0.5 hover:border-rose-200 hover:text-rose-700 hover:shadow-md"
+                  >
+                    {item}
+                  </span>
+                ),
+              )}
             </div>
 
             {/* Main content cards */}
@@ -313,10 +324,10 @@ export default function Home() {
                     </Link>
 
                     <Link
-                      href="/sarees"
+                      href="/category"
                       className="rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-800 transition hover:border-gray-950"
                     >
-                      View New Arrivals
+                      Browse All Categories
                     </Link>
                   </div>
                 </div>
@@ -324,16 +335,37 @@ export default function Home() {
                 <div className="bg-gradient-to-br from-rose-50 via-orange-50 to-amber-50 p-8 md:p-12">
                   <div className="grid grid-cols-2 gap-4">
                     {[
-                      ["Silk Sarees", "Rich & timeless"],
-                      ["Cotton Sarees", "Comfortable & elegant"],
-                      ["Georgette Sarees", "Flowing & stylish"],
-                      ["Organza Sarees", "Light & sophisticated"],
-                      ["Chiffon Sarees", "Soft & graceful"],
-                      ["Designer Sarees", "Made to stand out"],
-                    ].map(([title, subtitle]) => (
-                      <div
+                      ["Silk Sarees", "Rich & timeless", "/category"],
+                      [
+                        "Cotton Sarees",
+                        "Comfortable & elegant",
+                        "/category/cotton",
+                      ],
+                      [
+                        "Georgette Sarees",
+                        "Flowing & stylish",
+                        "/category/georgette",
+                      ],
+                      [
+                        "Organza Sarees",
+                        "Light & sophisticated",
+                        "/category/organza",
+                      ],
+                      [
+                        "Chiffon Sarees",
+                        "Soft & graceful",
+                        "/category/chiffon",
+                      ],
+                      [
+                        "Designer Sarees",
+                        "Made to stand out",
+                        "/category/designer",
+                      ],
+                    ].map(([title, subtitle, href]) => (
+                      <Link
                         key={title}
-                        className="rounded-2xl border border-white/70 bg-white/80 p-5 shadow-sm backdrop-blur"
+                        href={href}
+                        className="rounded-2xl border border-white/70 bg-white/80 p-5 shadow-sm backdrop-blur block transition hover:-translate-y-0.5 hover:shadow-md"
                       >
                         <h3 className="text-sm font-semibold text-gray-950 md:text-base">
                           {title}
@@ -341,7 +373,7 @@ export default function Home() {
                         <p className="mt-1 text-xs text-gray-500 md:text-sm">
                           {subtitle}
                         </p>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 </div>

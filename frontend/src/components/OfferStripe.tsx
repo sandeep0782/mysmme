@@ -1,11 +1,18 @@
 "use client";
 
-import Link from "next/link";
+import { useDispatch } from "react-redux";
+import { toggleLoginDialog } from "@/store/slice/userSlice";
 
 const OFFER =
   "🎁 NEW USER OFFER — GET 20% OFF ON YOUR FIRST ORDER — SIGN UP NOW. Use FIRST20 Coupon ✨";
 
 export default function OfferStripe() {
+  const dispatch = useDispatch();
+
+  const handleOfferClick = () => {
+    dispatch(toggleLoginDialog());
+  };
+
   return (
     <div
       className="relative w-full overflow-hidden bg-[#FF3F6C] py-2.5 text-white sm:py-3"
@@ -19,14 +26,15 @@ export default function OfferStripe() {
             aria-hidden={copy === 1}
           >
             {[0, 1, 2].map((item) => (
-              <Link
+              <button
                 key={item}
-                href="/register"
+                type="button"
+                onClick={handleOfferClick}
                 tabIndex={copy === 1 ? -1 : 0}
-                className="mx-6 whitespace-nowrap text-xs font-bold tracking-wide hover:underline sm:mx-12 sm:text-sm"
+                className="mx-6 cursor-pointer whitespace-nowrap text-xs font-bold tracking-wide text-white hover:underline sm:mx-12 sm:text-sm"
               >
                 {OFFER}
-              </Link>
+              </button>
             ))}
           </div>
         ))}
