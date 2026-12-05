@@ -3,7 +3,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { toggleLoginDialog } from "@/store/slice/userSlice";
 import type { RootState } from "@/store/store";
-const isLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn);
+
 const OFFER =
   "🎁 NEW USER OFFER — GET 20% OFF ON YOUR FIRST ORDER — SIGN UP NOW. Use FIRST20 Coupon ✨";
 
