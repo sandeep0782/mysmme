@@ -30,6 +30,7 @@ import {
   X,
   TicketPercent,
   BookOpen,
+  Images,
 } from "lucide-react";
 
 /* ================================================================
@@ -141,6 +142,11 @@ const menuItems: SidebarItem[] = [
     ],
   },
 
+  {
+    icon: <Images className="h-5 w-5" />,
+    label: "Banner Management",
+    href: "/platform/admin/banner",
+  },
   {
     icon: <BookOpen className="h-5 w-5" />,
     label: "Blog",

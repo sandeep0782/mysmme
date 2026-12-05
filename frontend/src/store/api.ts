@@ -18,6 +18,8 @@ export const api = createApi({
     "Brand",
     "Category",
     "Blog",
+    "Review",
+    "HeroBanner",
   ],
   endpoints: (builder) => ({}),
 });

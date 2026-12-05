@@ -42,6 +42,8 @@ import freelancerSocialRoutes from "./routes/freelancerSocialRoutes";
 import freelancerAgreementRoute from "./routes/freelancerAgreementRoute";
 import blogRoutes from "./routes/blogRoutes";
 import categoryFaqRoutes from "./routes/categoryFaqRoutes";
+import reviewRoutes from "./routes/reviewRoutes";
+import heroBannerRoutes from "./routes/heroBannerRoutes";
 
 // Load environment variables BEFORE importing/starting
 // anything that depends on process.env.
@@ -150,6 +152,7 @@ app.use("/api/brand", brandRoutes);
 app.use("/api/category", categoryRoutes);
 app.use("/api/colors", colorRoutes);
 app.use("/api/products", productRoute);
+app.use("/api/reviews", reviewRoutes);
 app.use("/api/admin/templates", templateRoutes);
 app.use("/api/gst", gstRoutes);
 app.use("/api/product-attributes", productAttributeRoutes);
@@ -177,6 +180,7 @@ app.use("/api/freelancer", freelancerSocialRoutes);
 app.use("/api/freelancer", freelancerAgreementRoute);
 app.use("/api/blogs", blogRoutes);
 app.use("/api/category-faqs", categoryFaqRoutes);
+app.use("/api/hero-banners", heroBannerRoutes);
 
 // -----------------------------------------------------
 // Start server

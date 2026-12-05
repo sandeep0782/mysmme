@@ -9,6 +9,7 @@ import NewSarees from "@/components/NewSarees";
 import ShopByOccasion from "@/components/ShopByOccasion";
 import Reels from "@/components/Reels";
 import Link from "next/link";
+import OfferStripe from "@/components/OfferStripe";
 
 const homeTitle = "Buy Sarees Online in India | MYSMME Saree Marketplace";
 const homeDescription =
@@ -128,6 +129,8 @@ export default function Home() {
       />
 
       <main className="bg-white">
+        <OfferStripe />
+
         {/* HERO */}
         <Hero />
 

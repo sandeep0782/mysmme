@@ -11,7 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-
+import ProductReviews from "@/components/reviews/ProductReviews";
 import { sendGTMEvent } from "@next/third-parties/google";
 import type { SareeProduct } from "@/types/product";
 import { useAddToCartMutation } from "@/store/api/cartApi";
@@ -774,9 +774,12 @@ const SareeDetailsClient = ({ saree }: SareeDetailsClientProps) => {
             </Link>
           </div>
         </section>
+        {/* CUSTOMER RATINGS AND REVIEWS */}
+        <ProductReviews productId={saree._id} />
       </div>
 
       {/* SUPPLIER INFORMATION MODAL */}
+
       {isSupplierModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"

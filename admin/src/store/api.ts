@@ -26,6 +26,7 @@ export const api = createApi({
     "Earning",
     "Contact",
     "Blog",
+    "HeroBanner",
   ],
   endpoints: (builder) => ({}),
   // Refetch when the component mounts again

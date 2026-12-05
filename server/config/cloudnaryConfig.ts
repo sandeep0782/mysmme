@@ -450,10 +450,33 @@ const blogImageUploadMiddleware: RequestHandler = multer({
   },
 }).single("featuredImage");
 
+// ============================================================
+// HERO BANNER IMAGE UPLOAD
+// ============================================================
+
+const heroBannerUploadMiddleware: RequestHandler = multer({
+  dest: "uploads/",
+  limits: {
+    fileSize: 5 * 1024 * 1024,
+  },
+  fileFilter: (_req, file, callback) => {
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.mimetype)) {
+      return callback(
+        new Error("Only JPG, PNG and WebP banner images are allowed"),
+      );
+    }
+
+    callback(null, true);
+  },
+}).single("image");
+
 export {
   multerMiddleware,
   uploadFileToCloudinary,
   logoUploadMiddleware,
   categoryImageUploadMiddleware,
   blogImageUploadMiddleware,
+  heroBannerUploadMiddleware,
 };
