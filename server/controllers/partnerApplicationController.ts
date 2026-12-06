@@ -107,3 +107,121 @@ export const createPartnerApplication = async (
     });
   }
 };
+
+
+/* ============================================================
+   ADMIN - GET PARTNER APPLICATIONS
+   GET /api/partner-applications/admin
+============================================================ */
+
+export const getAdminPartnerApplications = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const page = Math.max(
+      Number.parseInt(String(req.query.page ?? "1"), 10) || 1,
+      1,
+    );
+
+    const limit = Math.min(
+      Math.max(
+        Number.parseInt(String(req.query.limit ?? "20"), 10) || 20,
+        1,
+      ),
+      100,
+    );
+
+    const search = String(req.query.search ?? "").trim().slice(0, 100);
+    const status = String(req.query.status ?? "");
+
+    const allowedStatuses = [
+      "new",
+      "reviewing",
+      "approved",
+      "rejected",
+    ];
+
+    const filter: Record<string, unknown> = {};
+
+    if (allowedStatuses.includes(status)) {
+      filter.status = status;
+    }
+
+    if (search) {
+      const escaped = search.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        "\\$&",
+      );
+
+      filter.$or = [
+        { fullName: { $regex: escaped, $options: "i" } },
+        { company: { $regex: escaped, $options: "i" } },
+        { email: { $regex: escaped, $options: "i" } },
+        { mobile: { $regex: escaped, $options: "i" } },
+      ];
+    }
+
+    const [applications, total, counts] = await Promise.all([
+      PartnerApplication.find(filter)
+        .sort({ createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+
+      PartnerApplication.countDocuments(filter),
+
+      PartnerApplication.aggregate([
+        {
+          $group: {
+            _id: "$status",
+            count: { $sum: 1 },
+          },
+        },
+      ]),
+    ]);
+
+    const summary = {
+      total: 0,
+      new: 0,
+      reviewing: 0,
+      approved: 0,
+      rejected: 0,
+    };
+
+    for (const item of counts) {
+      if (
+        item._id === "new" ||
+        item._id === "reviewing" ||
+        item._id === "approved" ||
+        item._id === "rejected"
+      ) {
+        summary[item._id as keyof typeof summary] = item.count;
+      }
+
+      summary.total += item.count;
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Partner applications fetched successfully.",
+      data: {
+        applications,
+        pagination: {
+          page,
+          limit,
+          total,
+          totalPages: Math.ceil(total / limit),
+        },
+        summary,
+      },
+    });
+  } catch (error) {
+    console.error("Get partner applications error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to fetch partner applications.",
+    });
+  }
+};

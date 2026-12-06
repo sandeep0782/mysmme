@@ -229,6 +229,11 @@ const libraryItems: SidebarItem[] = [
         label: "Contact Enquiries",
         href: "/platform/admin/contact-enquiries",
       },
+      {
+        icon: <Users className="h-4 w-4" />,
+        label: "Partner Applications",
+        href: "/platform/admin/partner-applications",
+      },
 
       {
         icon: <Video className="h-4 w-4" />,
