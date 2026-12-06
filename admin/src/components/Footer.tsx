@@ -83,10 +83,10 @@ export default function Footer() {
 
                             <li>
                                 <Link
-                                    href="/products"
+                                    href="/sarees"
                                     className="transition-colors hover:text-red-500"
                                 >
-                                    Browse Products
+                                    Browse Sarees
                                 </Link>
                             </li>
 

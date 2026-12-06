@@ -44,6 +44,7 @@ import blogRoutes from "./routes/blogRoutes";
 import categoryFaqRoutes from "./routes/categoryFaqRoutes";
 import reviewRoutes from "./routes/reviewRoutes";
 import heroBannerRoutes from "./routes/heroBannerRoutes";
+import partnerApplicationRoutes from "./routes/partnerApplicationRoutes";
 
 // Load environment variables BEFORE importing/starting
 // anything that depends on process.env.
@@ -181,6 +182,7 @@ app.use("/api/freelancer", freelancerAgreementRoute);
 app.use("/api/blogs", blogRoutes);
 app.use("/api/category-faqs", categoryFaqRoutes);
 app.use("/api/hero-banners", heroBannerRoutes);
+app.use("/api/partner-applications", partnerApplicationRoutes);
 
 // -----------------------------------------------------
 // Start server

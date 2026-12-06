@@ -744,7 +744,7 @@ export default function FAQClient() {
               "Track your purchases",
             ]}
             buttonText="Start Shopping"
-            href="/products"
+            href="/sarees"
           />
 
           <AudienceCard
@@ -760,7 +760,7 @@ export default function FAQClient() {
               "Build your online presence",
             ]}
             buttonText="Start Selling"
-            href="/register"
+            href="https://admin.mysmme.com/auth/register"
             dark
           />
         </div>
@@ -789,7 +789,7 @@ export default function FAQClient() {
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
-              href="/contact-us"
+              href="/contact"
               className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#a51c30] px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#8e1729]"
             >
               Contact MYSMME
@@ -797,10 +797,10 @@ export default function FAQClient() {
             </Link>
 
             <Link
-              href="/products"
+              href="/sarees"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d9c9c0] bg-white px-7 py-3.5 text-sm font-bold text-[#332723] transition hover:border-[#a51c30]/30 hover:text-[#a51c30]"
             >
-              Explore Products
+              Explore Sarees
               <ShoppingBag className="h-4 w-4" />
             </Link>
           </div>
@@ -833,7 +833,7 @@ export default function FAQClient() {
               >
                 Privacy
               </Link>
-              <Link href="/contact-us" className="transition hover:text-white">
+              <Link href="/contact" className="transition hover:text-white">
                 Contact
               </Link>
             </div>

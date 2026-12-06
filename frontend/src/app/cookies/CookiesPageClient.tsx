@@ -311,7 +311,7 @@ export default function CookiesPage() {
                     </p>
 
                     <Link
-                      href="/contact-us"
+                      href="/contact"
                       className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-red-600 transition-colors hover:text-red-700"
                     >
                       Contact Support

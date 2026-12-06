@@ -93,7 +93,7 @@ export default function AboutUsPage() {
       founder: {
         "@type": "Person",
         name: "Sandeep Kumar",
-        sameAs: "https://www.linkedin.com/in/sandeep-kumar-182b8a23a/",
+        sameAs: "https://www.linkedin.com/in/sandeep-kumar-182b8a23a",
       },
     },
   };
@@ -161,7 +161,7 @@ export default function AboutUsPage() {
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/products"
+                  href="/sarees"
                   className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#a51c30] px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-[#a51c30]/20 transition-all hover:-translate-y-0.5 hover:bg-[#8e1729]"
                 >
                   Explore Sarees
@@ -169,7 +169,7 @@ export default function AboutUsPage() {
                 </Link>
 
                 <Link
-                  href="/seller"
+                  href="/seller-guide"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d8c8bd] bg-white px-6 py-3.5 text-sm font-bold text-[#4e403a] transition hover:border-[#a51c30] hover:text-[#a51c30]"
                 >
                   Become a Seller
@@ -318,7 +318,7 @@ export default function AboutUsPage() {
                 </p>
 
                 <Link
-                  href="/products"
+                  href="/sarees"
                   className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-[#a51c30] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#a51c30]/15 transition hover:bg-[#8e1729]"
                 >
                   Browse Collections
@@ -596,7 +596,7 @@ export default function AboutUsPage() {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/products"
+                  href="/sarees"
                   className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#a51c30] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#c1243d]"
                 >
                   Start Exploring
@@ -604,7 +604,7 @@ export default function AboutUsPage() {
                 </Link>
 
                 <Link
-                  href="/seller"
+                  href="/seller-guide"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
                 >
                   Become a Seller
@@ -718,7 +718,7 @@ export default function AboutUsPage() {
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <a
-                    href="https://www.linkedin.com/in/sandeep-kumar-182b8a23a/"
+                    href="https://www.linkedin.com/in/sandeep-kumar-182b8a23a"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Connect with Sandeep Kumar on LinkedIn"
@@ -800,7 +800,7 @@ export default function AboutUsPage() {
 
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link
-                  href="/products"
+                  href="/sarees"
                   className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#a51c30] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#a51c30]/20 transition hover:bg-[#8e1729]"
                 >
                   Shop the Collection
@@ -808,7 +808,7 @@ export default function AboutUsPage() {
                 </Link>
 
                 <Link
-                  href="/seller"
+                  href="/seller-guide"
                   className="inline-flex items-center justify-center rounded-xl border border-[#d8c8bd] bg-white px-7 py-3.5 text-sm font-bold text-[#4e403a] transition hover:border-[#a51c30] hover:text-[#a51c30]"
                 >
                   Sell on MYSMME

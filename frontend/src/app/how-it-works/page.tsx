@@ -168,7 +168,7 @@ export default function HowItWorksPage() {
                 {/* CTA */}
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                   <Link
-                    href="/register"
+                    href="https://admin.mysmme.com/auth/register"
                     className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#a51c30] px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-[#a51c30]/20 transition hover:-translate-y-0.5 hover:bg-[#8e1729]"
                   >
                     Start Selling
@@ -176,10 +176,10 @@ export default function HowItWorksPage() {
                   </Link>
 
                   <Link
-                    href="/products"
+                    href="/sarees"
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d9c9c0] bg-white/80 px-6 py-3.5 text-sm font-bold text-[#332723] transition hover:border-[#a51c30]/30 hover:bg-white hover:text-[#a51c30]"
                   >
-                    Explore Products <ShoppingBag className="h-4 w-4" />
+                    Explore Sarees <ShoppingBag className="h-4 w-4" />
                   </Link>
                 </div>
 
@@ -457,7 +457,7 @@ export default function HowItWorksPage() {
                 "Track your purchases",
               ]}
               buttonText="Start Shopping"
-              href="/products"
+              href="/sarees"
             />
 
             {/* Seller */}
@@ -474,7 +474,7 @@ export default function HowItWorksPage() {
                 "Build your brand presence",
               ]}
               buttonText="Start Selling"
-              href="/register"
+              href="https://admin.mysmme.com/auth/register"
               dark
             />
           </div>
@@ -593,7 +593,7 @@ export default function HowItWorksPage() {
 
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
-                href="/register"
+                href="https://admin.mysmme.com/auth/register"
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#a51c30] px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#bc2940]"
               >
                 Start Selling
@@ -601,10 +601,10 @@ export default function HowItWorksPage() {
               </Link>
 
               <Link
-                href="/products"
+                href="/sarees"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
               >
-                Explore Products <ShoppingBag className="h-4 w-4" />
+                Explore Sarees <ShoppingBag className="h-4 w-4" />
               </Link>
             </div>
           </div>

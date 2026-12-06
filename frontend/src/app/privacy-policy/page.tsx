@@ -516,7 +516,7 @@ export default function PrivacyPage() {
                         Email: support@mysmme.com{" "}
                       </p>{" "}
                       <Link
-                        href="/support"
+                        href="/contact"
                         className="group mt-5 inline-flex items-center gap-2 rounded-xl bg-[#a51c30] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#a51c30]/15 transition hover:-translate-y-0.5 hover:bg-[#8e1729]"
                       >
                         {" "}

@@ -369,7 +369,7 @@ export default function ContactPage() {
                 </p>
 
                 <Link
-                  href="/products"
+                  href="/sarees"
                   className="group mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#a51c30]"
                 >
                   Explore Sarees
@@ -402,7 +402,7 @@ export default function ContactPage() {
                 </p>
 
                 <Link
-                  href="/seller"
+                  href="/seller-guide"
                   className="group mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#e6bd72]"
                 >
                   Become a Seller
@@ -477,7 +477,7 @@ export default function ContactPage() {
               </p>
 
               <Link
-                href="/products"
+                href="/sarees"
                 className="group mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-[#a51c30] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#a51c30]/20 transition hover:bg-[#8e1729]"
               >
                 Explore MYSMME
