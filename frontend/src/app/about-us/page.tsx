@@ -650,7 +650,7 @@ export default function AboutUsPage() {
               {/* Founder Image */}
               <div className="relative min-h-[420px] bg-[#f3e5db]">
                 <Image
-                  src="/images/sandeep-kumar.jpg"
+                  src="/images/sandeep_kumar.png"
                   alt="Sandeep Kumar, Founder of MYSMME"
                   fill
                   className="object-cover"
