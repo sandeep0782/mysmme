@@ -299,9 +299,7 @@ const SareeDetailsClient = ({ saree }: SareeDetailsClientProps) => {
         {/* MAIN PRODUCT AREA */}
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(360px,0.9fr)]">
           {/* IMAGE GALLERY */}
-          <section>
-            <h2 className="sr-only">{saree.title} images</h2>
-
+          <section aria-label={`${saree.title} images`}>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3">
               {saree.images.map((image, index) => (
                 <div

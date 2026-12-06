@@ -645,6 +645,7 @@ const Sidebar = ({ isOpen, toggleSidebar }: SidebarProps) => {
 
         <img
           src="/images/logo.webp"
+          title="MYSMME | Online Saree Shopping"
           alt="MYSMME Logo"
           className={`
             h-10 w-14

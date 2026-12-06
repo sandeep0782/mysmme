@@ -125,6 +125,7 @@ const Sidebar = ({ isOpen, toggleSidebar }: SidebarProps) => {
       <div className="flex h-16 flex-shrink-0 items-center border-b px-2">
         <img
           src="/images/logo.webp"
+          title="MYSMME | Online Saree Shopping"
           alt="MYSMME Logo"
           className={`
                         h-10 w-14 flex-shrink-0

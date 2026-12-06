@@ -114,7 +114,6 @@ export default function Home() {
 
   return (
     <>
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -130,10 +129,15 @@ export default function Home() {
       />
 
       <main className="bg-white">
-        <OfferStripe />
-
         {/* HERO */}
         <Hero />
+
+        {/* HOMEPAGE SEO H1 */}
+        <div className="mx-auto max-w-7xl px-4 pt-6 text-center sm:px-6 lg:px-8">
+          <h1 className="text-xl font-semibold tracking-tight text-gray-900 sm:text-2xl">
+            Shop Sarees Online in India – Silk, Cotton & Designer Sarees
+          </h1>
+        </div>
 
         {/* CATEGORY */}
         <CategorySlider />

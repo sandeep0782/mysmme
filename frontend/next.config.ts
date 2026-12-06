@@ -3,8 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.12"],
 
+  htmlLimitedBots:
+    /Googlebot|Google-InspectionTool|bingbot|Twitterbot|facebookexternalhit|Screaming Frog SEO Spider/i,
+
   images: {
-    unoptimized: true,
+    unoptimized: false,
 
     remotePatterns: [
       {

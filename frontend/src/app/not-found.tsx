@@ -15,6 +15,7 @@ const NotFound = () => {
         <div className="mb-8 flex justify-center">
           <Image
             src="/images/logo.webp"
+            title="MYSMME | Online Saree Shopping"
             width={96}
             height={78}
             alt="MYSMME"
