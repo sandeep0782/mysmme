@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useCreatePartnerApplicationMutation } from "@/store/api/partnerApplicationApi";
-
+import type { PartnershipType } from "@/store/api/partnerApplicationApi";
 const types = [
   { value: "creator", label: "Creator / Influencer" },
   { value: "technology", label: "Technology Partner" },
