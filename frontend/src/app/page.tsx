@@ -10,6 +10,14 @@ import ShopByOccasion from "@/components/ShopByOccasion";
 import Reels from "@/components/Reels";
 import Link from "next/link";
 import OfferStripe from "@/components/OfferStripe";
+import TrustBenefits from "@/components/TrustBenefits";
+import NewSareess from "@/components/NewSarees-1";
+import NewSareesss from "@/components/NewSarees-2";
+import FeaturedCollections from "@/components/FeaturedCollections";
+import ShopByOccasions from "@/components/ShopByOccasions";
+import CategorySliders from "@/components/CategorySliders";
+import Brands from "@/components/Brands";
+import StyleHighlight from "@/components/StyleHighlight";
 
 const homeTitle = "Buy Sarees Online in India | MYSMME Saree Marketplace";
 const homeDescription =
@@ -132,6 +140,9 @@ export default function Home() {
         {/* HERO */}
         <Hero />
 
+        {/* TRUST */}
+        <TrustBenefits />
+
         {/* HOMEPAGE SEO H1 */}
         <div className="mx-auto max-w-7xl px-4 pt-6 text-center sm:px-6 lg:px-8">
           <h1 className="text-xl font-semibold tracking-tight text-gray-900 sm:text-2xl">
@@ -140,25 +151,33 @@ export default function Home() {
         </div>
 
         {/* CATEGORY */}
-        <CategorySlider />
+        {/* <CategorySlider /> */}
+        <CategorySliders />
 
         {/* NEW ARRIVALS */}
-        <NewSarees />
+        {/* <NewSarees /> */}
+        <NewSareess />
+        {/* <NewSareesss /> */}
 
         {/* FEATURED */}
-        <FeaturedCollection />
+        {/* <FeaturedCollection /> */}
+        <FeaturedCollections />
 
         {/* OCCASION */}
-        <ShopByOccasion />
+        {/* <ShopByOccasion /> */}
+        <ShopByOccasions />
 
         {/* REELS */}
         {/* <Reels /> */}
 
         {/* TRUST */}
-        <TrustFeatures />
+        {/* <TrustFeatures /> */}
 
         {/* BRANDS */}
-        <Brand />
+        {/* <Brand /> */}
+        <Brands />
+
+        <StyleHighlight />
 
         {/* SEO + BRAND SUPPORTING CONTENT */}
         <section className="relative overflow-hidden bg-gradient-to-b from-[#fffaf7] via-white to-[#fff8f3] py-16 md:py-24">

@@ -43,6 +43,7 @@ import { logout, toggleLoginDialog } from "@/store/slice/userSlice";
 import AuthPage from "./AuthPage";
 import { useLogoutMutation } from "@/store/api/userApi";
 import OfferStripe from "./OfferStripe";
+import SecondaryCategoryNav from "./SecondaryCategoryNav";
 
 export default function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
@@ -415,6 +416,7 @@ export default function Header() {
             )}
           </Link>
         </div>
+        <SecondaryCategoryNav />
         {/* Login/Signup Dialog */}
         <AuthPage isLoginOpen={isLoginOpen} setIsLoginOpen={handleLoginClick} />
       </header>
