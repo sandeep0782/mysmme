@@ -18,6 +18,7 @@ import ShopByOccasions from "@/components/ShopByOccasions";
 import CategorySliders from "@/components/CategorySliders";
 import Brands from "@/components/Brands";
 import StyleHighlight from "@/components/StyleHighlight";
+import DealsOffers from "@/components/DealsOffers";
 
 const homeTitle = "Buy Sarees Online in India | MYSMME Saree Marketplace";
 const homeDescription =
@@ -166,6 +167,8 @@ export default function Home() {
         {/* OCCASION */}
         {/* <ShopByOccasion /> */}
         <ShopByOccasions />
+
+        {/* <DealsOffers /> */}
 
         {/* REELS */}
         {/* <Reels /> */}

@@ -41,6 +41,19 @@ const SareeProducts = ({
   const searchParams = useSearchParams();
 
   const searchTerm = searchParams.get("search") || "";
+
+  // Price filter from URL, e.g. /sarees?maxPrice=999
+  const maxPriceParam = searchParams.get("maxPrice");
+  const parsedMaxPrice = maxPriceParam
+    ? Number(maxPriceParam)
+    : null;
+
+  const maxPrice =
+    parsedMaxPrice !== null &&
+    Number.isFinite(parsedMaxPrice) &&
+    parsedMaxPrice > 0
+      ? parsedMaxPrice
+      : null;
   // =========================
   // NORMALIZE API VALUE
   // =========================
@@ -112,6 +125,7 @@ const SareeProducts = ({
     selectedDiscount,
     sortOption,
     searchTerm,
+    maxPrice,
   ]);
 
   // =========================
@@ -144,6 +158,13 @@ const SareeProducts = ({
 
       const price = Number(saree.price ?? 0);
       const finalPrice = Number(saree.finalPrice ?? 0);
+
+      // Only include products within the requested selling price.
+      const priceMatch =
+        maxPrice === null ||
+        (Number.isFinite(finalPrice) &&
+          finalPrice > 0 &&
+          finalPrice <= maxPrice);
 
       const productDiscount =
         price > finalPrice && price > 0
@@ -259,6 +280,7 @@ const SareeProducts = ({
         collectionMatch &&
         occasionMatch &&
         discountMatch &&
+        priceMatch &&
         searchMatch
       );
     });

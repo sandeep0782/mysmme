@@ -8,9 +8,17 @@ const categories = [
   { label: "Georgette", href: "/sarees?search=Georgette" },
   { label: "Designer", href: "/sarees?search=Designer" },
   { label: "Wedding", href: "/sarees?search=Wedding" },
-  { label: "Brands", href: "/sarees" },
-  { label: "Under ₹999", href: "/sarees", highlight: true },
-  { label: "Deals", href: "/sarees" },
+  { label: "Brands", href: "/brands" },
+  {
+    label: "Under ₹999",
+    href: "/sarees?maxPrice=999",
+    highlight: true,
+  },
+  {
+    label: "Deals",
+    href: "/deals",
+    highlight: true,
+  },
 ];
 
 export default function SecondaryCategoryNav() {

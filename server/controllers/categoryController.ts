@@ -113,16 +113,61 @@ export const createCategory = async (req: Request, res: Response) => {
 // GET ALL CATEGORIES
 // ============================================================
 
+// export const getAllCategories = async (req: Request, res: Response) => {
+//   try {
+//     const [categories, productCounts] = await Promise.all([
+//       Category.find().sort({ createdAt: -1 }).lean(),
+
+//       Product.aggregate([
+//         {
+//           $match: {
+//             isActive: true,
+//             publishStatus: "approved",
+//           },
+//         },
+//         {
+//           $group: {
+//             _id: "$category",
+//             productCount: { $sum: 1 },
+//           },
+//         },
+//       ]),
+//     ]);
+
+//     const countMap = new Map(
+//       productCounts.map((item) => [String(item._id), item.productCount]),
+//     );
+
+//     const categoriesWithCount = categories.map((category) => ({
+//       ...category,
+//       productCount: countMap.get(String(category._id)) ?? 0,
+//     }));
+
+//     return response(
+//       res,
+//       200,
+//       "Categories fetched successfully",
+//       categoriesWithCount,
+//     );
+//   } catch (error) {
+//     console.error("Get categories error:", error);
+//     return response(res, 500, "Internal Server Error");
+//   }
+// };
+
 export const getAllCategories = async (req: Request, res: Response) => {
   try {
     const [categories, productCounts] = await Promise.all([
-      Category.find().sort({ createdAt: -1 }).lean(),
+      Category.find({
+        isActive: true,
+      })
+        .sort({ createdAt: -1 })
+        .lean(),
 
       Product.aggregate([
         {
           $match: {
             isActive: true,
-            publishStatus: "approved",
           },
         },
         {
@@ -138,19 +183,20 @@ export const getAllCategories = async (req: Request, res: Response) => {
       productCounts.map((item) => [String(item._id), item.productCount]),
     );
 
-    const categoriesWithCount = categories.map((category) => ({
-      ...category,
-      productCount: countMap.get(String(category._id)) ?? 0,
-    }));
+    const categoriesWithProducts = categories
+      .map((category) => ({
+        ...category,
+        productCount: countMap.get(String(category._id)) ?? 0,
+      }))
+      .filter((category) => category.productCount > 0);
 
     return response(
       res,
       200,
       "Categories fetched successfully",
-      categoriesWithCount,
+      categoriesWithProducts,
     );
   } catch (error) {
-    console.error("Get categories error:", error);
     return response(res, 500, "Internal Server Error");
   }
 };
@@ -169,8 +215,6 @@ export const getCategoryById = async (req: Request, res: Response) => {
 
     return response(res, 200, "Category fetched successfully", category);
   } catch (error) {
-    console.error("Get category error:", error);
-
     return response(res, 500, "Internal Server Error");
   }
 };
@@ -257,8 +301,6 @@ export const updateCategory = async (req: Request, res: Response) => {
     // ========================================================
 
     if (req.file) {
-      console.log("req.file:", req.file);
-
       filePath = req.file.path;
 
       // Compress image
@@ -295,11 +337,7 @@ export const updateCategory = async (req: Request, res: Response) => {
       oldImagePublicId !== category.imagePublicId
     ) {
       try {
-        console.log("Deleting Cloudinary public ID:", oldImagePublicId);
-
         const result = await deleteFileFromCloudinary(oldImagePublicId);
-
-        console.log("Cloudinary destroy result:", result);
       } catch (cloudinaryError) {
         console.error(
           "Failed to delete old Cloudinary category image:",
@@ -359,11 +397,7 @@ export const deleteCategory = async (req: Request, res: Response) => {
     // Delete Cloudinary image
     if (imagePublicId) {
       try {
-        console.log("Deleting category image:", imagePublicId);
-
         const result = await deleteFileFromCloudinary(imagePublicId);
-
-        console.log("Cloudinary destroy result:", result);
       } catch (cloudinaryError) {
         console.error("Failed to delete category image:", cloudinaryError);
       }

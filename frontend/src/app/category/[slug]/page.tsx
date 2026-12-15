@@ -523,10 +523,7 @@ export default async function CategoryDetailPage({
 
       <main className="min-h-screen bg-white text-gray-900">
         {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="container mx-auto px-4 pb-3 pt-5"
-        >
+        <nav aria-label="Breadcrumb" className=" mx-auto px-4 pb-3 pt-3">
           <ol className="flex flex-wrap items-center gap-2 text-xs text-gray-500 sm:text-sm">
             <li>
               <Link href="/" className="hover:text-red-600">
@@ -547,13 +544,13 @@ export default async function CategoryDetailPage({
         </nav>
 
         {/* Compact category introduction */}
-        <section className="container mx-auto px-4 pb-7 pt-4 sm:pb-9">
+        {/* <section className="container mx-auto px-4 pb-7 pt-4 sm:pb-9">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="max-w-3xl">
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-red-600">
                 MYSMME / Saree Collections
               </p>
-              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              <h1 className="text-2xl font-bold tracking-tight sm:text-4xl lg:text-2xl">
                 {categoryName} Sarees
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
@@ -578,7 +575,7 @@ export default async function CategoryDetailPage({
               </div>
             )}
           </div>
-        </section>
+        </section> */}
 
         {/* Product listing */}
         <section
@@ -586,7 +583,7 @@ export default async function CategoryDetailPage({
           aria-labelledby="category-products-heading"
           className="border-t border-gray-100 bg-gray-50/60"
         >
-          <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8 sm:py-10">
+          <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8 sm:py-5">
             <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2
