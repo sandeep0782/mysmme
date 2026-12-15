@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetProductsQuery } from "@/store/api/productApi";
+import { useGetNewArrivalsQuery } from "@/store/api/productApi";
 import SareeCard from "@/components/sarees/SareeCard";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -40,8 +40,7 @@ const NewSareesss = () => {
   // EXISTING MYSMME PRODUCT API
   // ==========================================================
 
-  const { data, isLoading } = useGetProductsQuery({});
-
+  const { data, isLoading } = useGetNewArrivalsQuery();
   // ==========================================================
   // SORT NEWEST PRODUCTS FIRST
   // ==========================================================

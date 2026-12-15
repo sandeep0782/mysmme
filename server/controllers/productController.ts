@@ -1207,3 +1207,138 @@ export const getProductsBySeller = async (req: Request, res: Response) => {
     return response(res, 500, "Error fetching products");
   }
 };
+
+// ============================================================
+// GET NEW ARRIVALS - ROLLING 30-DAY FALLBACK
+// GET /api/products/new-arrivals
+// ============================================================
+
+// ============================================================
+// GET NEW ARRIVALS
+// Latest 12 products with automatic 30-day fallback
+// ============================================================
+
+export const getNewArrivals = async (req: Request, res: Response) => {
+  try {
+    const LIMIT = 1200;
+
+    const now = new Date();
+
+    const thirtyDaysAgo = new Date(now);
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 90);
+
+    // Public storefront: only approved, active products
+    const baseFilter = {
+      isActive: true,
+      // publishStatus: "approved",
+      inventory: { $gt: 0 },
+    };
+
+    // Get latest eligible products.
+    // If fewer than 12 were created in the last 30 days,
+    // older products automatically fill the remaining slots.
+    const products = await Product.find(baseFilter)
+      .sort({ createdAt: -1, _id: -1 })
+      .limit(LIMIT)
+      .populate("brand", "name slug")
+      .populate("color", "name slug hexCode")
+      .populate("category", "name slug")
+      .populate("season", "name slug")
+      .lean();
+
+    // Mark products created in the last 30 days
+    const newArrivals = products.map((product) => ({
+      ...product,
+      isNewArrival:
+        new Date(product.createdAt).getTime() >= thirtyDaysAgo.getTime(),
+    }));
+
+    // Diagnostic counts
+    const [total, active, approved, available] = await Promise.all([
+      Product.countDocuments(),
+      Product.countDocuments({ isActive: true }),
+      Product.countDocuments({
+        isActive: true,
+        publishStatus: "approved",
+      }),
+      Product.countDocuments(baseFilter),
+    ]);
+
+    console.log("NEW ARRIVALS DEBUG:", {
+      total,
+      active,
+      approved,
+      available,
+      returned: newArrivals.length,
+    });
+
+    return response(res, 200, "New arrivals fetched successfully", newArrivals);
+  } catch (error: unknown) {
+    console.error("GET NEW ARRIVALS ERROR:", error);
+
+    return response(res, 500, "Failed to fetch new arrivals");
+  }
+};
+
+// ============================================================
+// GET FEATURED PRODUCTS
+// Admin selected first + latest products fallback
+// ============================================================
+
+export const getFeaturedProducts = async (req: Request, res: Response) => {
+  try {
+    const LIMIT = 12;
+
+    const baseFilter = {
+      isActive: true,
+      // publishStatus: "approved",
+      inventory: { $gt: 0 },
+    };
+
+    // Admin-selected featured products
+    const featured = await Product.find({
+      ...baseFilter,
+      isFeatured: true,
+    })
+      .sort({
+        featuredPriority: -1,
+        featuredAt: -1,
+        createdAt: -1,
+      })
+      .limit(LIMIT)
+      .populate("brand", "name slug")
+      .populate("color", "name slug hexCode")
+      .populate("category", "name slug")
+      .populate("season", "name slug")
+      .lean();
+
+    // Fill remaining slots with newest eligible products
+    const remaining = LIMIT - featured.length;
+
+    const fallback =
+      remaining > 0
+        ? await Product.find({
+            ...baseFilter,
+            _id: {
+              $nin: featured.map((product) => product._id),
+            },
+          })
+            .sort({ createdAt: -1 })
+            .limit(remaining)
+            .populate("brand", "name slug")
+            .populate("color", "name slug hexCode")
+            .populate("category", "name slug")
+            .populate("season", "name slug")
+            .lean()
+        : [];
+
+    return response(res, 200, "Featured products fetched successfully", [
+      ...featured,
+      ...fallback,
+    ]);
+  } catch (error: unknown) {
+    console.error("GET FEATURED PRODUCTS ERROR:", error);
+
+    return response(res, 500, "Failed to fetch featured products");
+  }
+};

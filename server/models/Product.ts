@@ -95,6 +95,11 @@ export interface IProduct extends Document {
   rating: number;
   numReviews: number;
 
+  // Featured Products
+  isFeatured: boolean;
+  featuredPriority: number;
+  featuredAt?: Date;
+
   // Seller
   seller: mongoose.Types.ObjectId;
 
@@ -443,6 +448,25 @@ const productSchema = new Schema<IProduct>(
       min: 0,
     },
 
+    // ============================================================
+    // FEATURED PRODUCTS
+    // ============================================================
+
+    isFeatured: {
+      type: Boolean,
+      default: false,
+    },
+
+    featuredPriority: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    featuredAt: {
+      type: Date,
+      default: null,
+    },
     seller: {
       type: Schema.Types.ObjectId,
       ref: "User",
@@ -492,6 +516,12 @@ productSchema.index({ isActive: 1 });
 productSchema.index({ groupId: 1 });
 
 productSchema.index({ skuId: 1 });
+
+productSchema.index({
+  isFeatured: 1,
+  featuredPriority: -1,
+  featuredAt: -1,
+});
 
 const Product =
   mongoose.models.Product || mongoose.model<IProduct>("Product", productSchema);

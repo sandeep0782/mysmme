@@ -46,6 +46,16 @@ export const productApi = api.injectEndpoints({
       }),
       invalidatesTags: ["Product"],
     }),
+    getNewArrivals: builder.query<any, void>({
+      query: () => "/products/new-arrivals",
+    }),
+
+    getFeaturedProducts: builder.query<any, void>({
+      query: () => ({
+        url: "/products/featured",
+        method: "GET",
+      }),
+    }),
   }),
 });
 
@@ -56,4 +66,6 @@ export const {
   useGetProductBySlugQuery,
   useGetProductBySellerIdQuery,
   useDeleteProductMutation,
+  useGetNewArrivalsQuery,
+  useGetFeaturedProductsQuery,
 } = productApi;

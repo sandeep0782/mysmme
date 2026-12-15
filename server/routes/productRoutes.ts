@@ -3,11 +3,17 @@ import multer from "multer";
 import * as productController from "../controllers/productController";
 import { authenticateUser } from "../middleware/authMiddleware";
 import { multerMiddleware } from "../config/cloudnaryConfig";
-
+import { getNewArrivals } from "../controllers/productController";
+import { getFeaturedProducts } from "../controllers/productController";
 const router = express.Router();
 
 // Public Routes
 router.get("/", productController.getAllProducts);
+
+router.get("/new-arrivals", getNewArrivals);
+
+router.get("/featured", getFeaturedProducts);
+
 router.get("/slug/:slug", productController.getProductBySlug);
 
 // Private Routes

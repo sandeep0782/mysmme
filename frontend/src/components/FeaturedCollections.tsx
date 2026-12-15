@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetProductsQuery } from "@/store/api/productApi";
+import { useGetFeaturedProductsQuery, useGetProductsQuery } from "@/store/api/productApi";
 import SareeCard from "@/components/sarees/SareeCard";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -13,7 +13,7 @@ const FeaturedProducts = () => {
 
   // EXISTING PRODUCT API
 
-  const { data, isLoading, isError } = useGetProductsQuery({});
+  const { data, isLoading, isError } = useGetFeaturedProductsQuery();
 
   // PRODUCTS
   // Same product data source used by FeaturedCollection.
